@@ -6,7 +6,7 @@
 
 [project]
 name = "ayon-mocha"
-version = "1.1.0+dev"
+version = "1.1.1"
 description = "Mocha Pro integration for AYON"
 authors = [
     { name = "Ynput Team", email = "team@ynput.io" }
