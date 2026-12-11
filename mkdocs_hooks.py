@@ -194,13 +194,13 @@ def remove_pychache_dirs(msg: str = "") -> None:
 
 
 def on_startup(
-        command: Literal["build", "gh-deploy", "serve"], *,  # ruff: ignore[unused-function-argument]
-        dirty: bool) -> None:  # ruff: ignore[unused-function-argument]
+        command: Literal["build", "gh-deploy", "serve"], *,  # ruff: ignore[unused-function-parameter]
+        dirty: bool) -> None:  # ruff: ignore[unused-function-parameter]
     """On startup hook for MkDocs."""
     remove_pychache_dirs(msg="HOOK    -  on_startup")
 
 
-def on_pre_build(config: MkDocsConfig) -> None:  # ruff: ignore[unused-function-argument]
+def on_pre_build(config: MkDocsConfig) -> None:  # ruff: ignore[unused-function-parameter]
     """On pre-build hook for MkDocs.
 
     This function is called before the MkDocs build process begins. It adds
@@ -228,7 +228,7 @@ def on_pre_build(config: MkDocsConfig) -> None:  # ruff: ignore[unused-function-
         raise RuntimeError from e
 
 
-def on_post_build(config: MkDocsConfig) -> None:  # ruff: ignore[unused-function-argument]
+def on_post_build(config: MkDocsConfig) -> None:  # ruff: ignore[unused-function-parameter]
     """On post-build hook for MkDocs.
 
     Args:
