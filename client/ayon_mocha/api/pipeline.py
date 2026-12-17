@@ -170,7 +170,7 @@ class MochaProHost(HostBase, IWorkfileHost, ILoadHost, IPublishHost):
             lambda: host_tools.show_experimental_tools_dialog(
                 parent=main_window))
 
-    def get_workfile_extensions(self) -> list[str]:  # ruff: ignore[no-self-use]
+    def get_workfile_extensions(self) -> list[str]:  # ruff: ignore[unused-self]
         """Get the workfile extensions.
 
         Returns:
@@ -179,7 +179,7 @@ class MochaProHost(HostBase, IWorkfileHost, ILoadHost, IPublishHost):
         """
         return file_extensions()
 
-    def save_workfile(self, dst_path: Optional[str] = None) -> None:  # ruff: ignore[no-self-use]
+    def save_workfile(self, dst_path: Optional[str] = None) -> None:  # ruff: ignore[unused-self]
         """Save the workfile.
 
         Args:
@@ -198,11 +198,11 @@ class MochaProHost(HostBase, IWorkfileHost, ILoadHost, IPublishHost):
         if not _get_current_project():
             reset_frame_range(_get_current_project())
 
-    def open_workfile(self, filepath: str) -> None:  # ruff: ignore[no-self-use]
+    def open_workfile(self, filepath: str) -> None:  # ruff: ignore[unused-self]
         """Open the workfile."""
         open_file(Path(filepath))
 
-    def get_current_workfile(self) -> Optional[str]:  # ruff: ignore[no-self-use]
+    def get_current_workfile(self) -> Optional[str]:  # ruff: ignore[unused-self]
         """Get the current workfile.
 
         Returns:
