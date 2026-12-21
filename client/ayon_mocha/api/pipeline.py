@@ -38,9 +38,16 @@ from mocha.project import get_current_project as _get_current_project
 
 from ayon_mocha.api.lib import create_empty_project, get_main_window, update_ui
 
-from .workio import current_file, file_extensions, open_file, save_file
+from .workio import (
+    current_file,
+    file_extensions,
+    new_file,
+    open_file,
+    save_file,
+)
 
 if TYPE_CHECKING:
+    from ayon_core.host.interfaces import NewWorkfileContext
     from qtpy import QtWidgets
 
 log = logging.getLogger("ayon_mocha")
@@ -101,6 +108,7 @@ class MochaProHost(HostBase, IWorkfileHost, ILoadHost, IPublishHost):
     """Mocha Pro host implementation."""
 
     name = "mochapro"
+    supports_new_workfile = True
     _uninitialized_project_warning_shown = False
 
     def install(self) -> None:
@@ -201,6 +209,18 @@ class MochaProHost(HostBase, IWorkfileHost, ILoadHost, IPublishHost):
     def open_workfile(self, filepath: str) -> None:  # ruff: ignore[unused-self]
         """Open the workfile."""
         open_file(Path(filepath))
+
+    def create_new_workfile(  # ruff: ignore[unused-self]
+            self, new_workfile_context: NewWorkfileContext) -> None:
+        """Start a new workfile in a new Mocha Pro without a project.
+
+        Args:
+            new_workfile_context (NewWorkfileContext): Context of the new
+                workfile. Not used, the new Mocha Pro gets the context
+                from the environment.
+
+        """
+        new_file()
 
     def get_current_workfile(self) -> Optional[str]:  # ruff: ignore[unused-self]
         """Get the current workfile.
