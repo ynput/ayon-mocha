@@ -62,6 +62,19 @@ def open_file(filepath: Path) -> None:
     quit_mocha()
 
 
+def new_file() -> None:
+    """Start a new workfile.
+
+    Mocha Pro can't replace the project of a running session, so we run
+    a new Mocha Pro without a project, as on launch, and quit the current
+    one. The new Mocha Pro gets the current AYON context from the
+    environment.
+
+    """
+    run_mocha()
+    quit_mocha()
+
+
 def current_file() -> Optional[Path]:
     """Return the current workfile."""
     project = get_current_project()
